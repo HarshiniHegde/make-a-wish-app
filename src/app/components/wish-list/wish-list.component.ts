@@ -1,8 +1,9 @@
+
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { WishService } from '../../services/wish.service';
-import { Wish, WishCategory, WISH_CATEGORIES } from '../../models/wish.model';
+import { WishWithPriority, WishCategory, WISH_CATEGORIES } from '../../models/wish.model';
 import { Observable } from 'rxjs';
 
 @Component({
@@ -13,26 +14,36 @@ import { Observable } from 'rxjs';
   styleUrls: ['./wish-list.component.css'],
 })
 export class WishListComponent implements OnInit {
-  wishes$: Observable<Wish[]>;
+  wishes$: Observable<WishWithPriority[]>;
   categories = WISH_CATEGORIES;
 
   newWishTitle = '';
   newWishDescription = '';
   newWishCategory: WishCategory = 'personal';
+  newWishPriority: 'low' | 'medium' | 'high' = 'medium';
 
   constructor(private wishService: WishService) {
-    this.wishes$ = this.wishService.wishes$;
+    this.wishes$ = this.wishService.wishes$.pipe(
+      map((wishes) => wishes.map(wish => ({ ...wish, priority: 'medium' })))
+    );
   }
 
   ngOnInit(): void {}
 
   addWish(): void {
     if (this.newWishTitle.trim()) {
-      this.wishService.addWish(
-        this.newWishTitle.trim(),
-        this.newWishDescription.trim(),
-        this.newWishCategory
-      );
+      const newWish: WishWithPriority = {
+        id: this.generateId(),
+        title: this.newWishTitle.trim(),
+        description: this.newWishDescription.trim(),
+        category: this.newWishCategory,
+        createdAt: new Date(),
+        isGranted: false,
+        priority: this.newWishPriority,
+      };
+
+      const wishes = [...this.wishesSubject.value, newWish];
+      this.saveWishes(wishes);
       this.resetForm();
     }
   }
@@ -42,7 +53,10 @@ export class WishListComponent implements OnInit {
   }
 
   toggleGranted(id: string): void {
-    this.wishService.toggleGranted(id);
+    const wishes = this.wishesSubject.value.map((wish) =>
+      wish.id === id ? { ...wish, isGranted: !wish.isGranted } : wish
+    );
+    this.saveWishes(wishes);
   }
 
   getCategoryLabel(category: WishCategory): string {
@@ -50,9 +64,25 @@ export class WishListComponent implements OnInit {
     return found ? found.label : category;
   }
 
+  getPriorityLabel(priority: 'low' | 'medium' | 'high'): string {
+    switch (priority) {
+      case 'low':
+        return 'Low';
+      case 'medium':
+        return 'Medium';
+      case 'high':
+        return 'High';
+    }
+  }
+
   private resetForm(): void {
     this.newWishTitle = '';
     this.newWishDescription = '';
     this.newWishCategory = 'personal';
+    this.newWishPriority = 'medium';
+  }
+
+  private generateId(): string {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2);
   }
 }

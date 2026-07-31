@@ -1,3 +1,4 @@
+
 <div class="wish-form card">
   <h2>Add a New Wish</h2>
   <form (ngSubmit)="addWish()">
@@ -19,6 +20,11 @@
         {{ cat.label }}
       </option>
     </select>
+    <select [(ngModel)]="newWishPriority" name="priority" class="priority-select">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
     <button type="submit" class="btn btn-primary" [disabled]="!newWishTitle.trim()">
       Make a Wish
     </button>
@@ -38,6 +44,9 @@
         {{ getCategoryLabel(wish.category) }}
       </span>
       <span class="wish-date">{{ wish.createdAt | date : 'mediumDate' }}</span>
+      <span class="priority-badge" [attr.data-priority]="wish.priority">
+        {{ getPriorityLabel(wish.priority) }}
+      </span>
     </div>
     <h3 class="wish-title" [class.completed]="wish.isGranted">{{ wish.title }}</h3>
     <p class="wish-description" *ngIf="wish.description">{{ wish.description }}</p>
@@ -54,3 +63,4 @@
     </div>
   </div>
 </div>
+

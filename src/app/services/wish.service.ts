@@ -1,23 +1,24 @@
+
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { Wish, WishCategory } from '../models/wish.model';
+import { WishWithPriority, WishCategory } from '../models/wish.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class WishService {
   private readonly STORAGE_KEY = 'wishes';
-  private wishesSubject = new BehaviorSubject<Wish[]>(this.loadWishes());
+  private wishesSubject = new BehaviorSubject<WishWithPriority[]>(this.loadWishes());
 
-  get wishes$(): Observable<Wish[]> {
+  get wishes$(): Observable<WishWithPriority[]> {
     return this.wishesSubject.asObservable();
   }
 
-  private loadWishes(): Wish[] {
+  private loadWishes(): WishWithPriority[] {
     const stored = localStorage.getItem(this.STORAGE_KEY);
     if (stored) {
       const wishes = JSON.parse(stored);
-      return wishes.map((w: Wish) => ({
+      return wishes.map((w: WishWithPriority) => ({
         ...w,
         createdAt: new Date(w.createdAt),
       }));
@@ -25,19 +26,20 @@ export class WishService {
     return [];
   }
 
-  private saveWishes(wishes: Wish[]): void {
+  private saveWishes(wishes: WishWithPriority[]): void {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(wishes));
     this.wishesSubject.next(wishes);
   }
 
-  addWish(title: string, description: string, category: WishCategory): Wish {
-    const newWish: Wish = {
+  addWish(title: string, description: string, category: WishCategory): WishWithPriority {
+    const newWish: WishWithPriority = {
       id: this.generateId(),
       title,
       description,
       category,
       createdAt: new Date(),
       isGranted: false,
+      priority: 'medium',
     };
 
     const wishes = [...this.wishesSubject.value, newWish];
@@ -45,7 +47,7 @@ export class WishService {
     return newWish;
   }
 
-  updateWish(id: string, updates: Partial<Wish>): void {
+  updateWish(id: string, updates: Partial<WishWithPriority>): void {
     const wishes = this.wishesSubject.value.map((wish) =>
       wish.id === id ? { ...wish, ...updates } : wish
     );
