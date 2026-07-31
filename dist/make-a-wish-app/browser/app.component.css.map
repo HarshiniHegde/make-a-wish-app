@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;cf269504e7c2834cdfacd13a8018f81c8b22143d6fd02b7bd8c7c5968a6726cd;/Users/Harshini.Hegde/Downloads/ASCO/POC/jira-ai-agent/repos/src/app/app.component.ts"],
+  "sourcesContent": ["\n      .app-header {\n        text-align: center;\n        color: white;\n        padding: 40px 0;\n      }\n\n      .app-header h1 {\n        font-size: 2.5rem;\n        margin-bottom: 10px;\n        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);\n      }\n\n      .app-header p {\n        font-size: 1.1rem;\n        opacity: 0.9;\n      }\n    "],
+  "mappings": ";AACM,CAAC;AACC,cAAY;AACZ,SAAO;AACP,WAAS,KAAK;AAChB;AAEA,CANC,WAMW;AACV,aAAW;AACX,iBAAe;AACf,eAAa,IAAI,IAAI,IAAI,KAAK,CAAC,EAAE,CAAC,EAAE,CAAC,EAAE;AACzC;AAEA,CAZC,WAYW;AACV,aAAW;AACX,WAAS;AACX;",
+  "names": []
+}

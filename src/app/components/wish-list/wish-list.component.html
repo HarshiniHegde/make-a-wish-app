@@ -1,56 +1,56 @@
 <div class="wish-form card">
-  <h2>Add a New Wish</h2>
-  <form (ngSubmit)="addWish()">
-    <input
-      type="text"
-      [(ngModel)]="newWishTitle"
-      name="title"
-      placeholder="What do you wish for?"
-      required
-    />
-    <textarea
-      [(ngModel)]="newWishDescription"
-      name="description"
-      placeholder="Describe your wish in detail..."
-      rows="3"
-    ></textarea>
-    <select [(ngModel)]="newWishCategory" name="category" class="category-select">
-      <option *ngFor="let cat of categories" [value]="cat.value">
-        {{ cat.label }}
-      </option>
-    </select>
-    <button type="submit" class="btn btn-primary" [disabled]="!newWishTitle.trim()">
-      Make a Wish
-    </button>
-  </form>
-</div>
+        <h2>My Wish List</h2>
+        <form (ngSubmit)="addWish()">
+          <input
+            type="text"
+            [(ngModel)]="newWishTitle"
+            name="title"
+            placeholder="What do you wish for?"
+            required
+          />
+          <textarea
+            [(ngModel)]="newWishDescription"
+            name="description"
+            placeholder="Describe your wish in detail..."
+            rows="3"
+          ></textarea>
+          <select [(ngModel)]="newWishCategory" name="category" class="category-select">
+            <option *ngFor="let cat of categories" [value]="cat.value">
+              {{ cat.label }}
+            </option>
+          </select>
+          <button type="submit" class="btn btn-primary" [disabled]="!newWishTitle.trim()">
+            Make a Wish
+          </button>
+        </form>
+      </div>
 
-<div class="wishes-container">
-  <h2 class="section-title">Your Wishes</h2>
+      <div class="wishes-container">
+        <h2 class="section-title">My Wishes</h2>
 
-  <div *ngIf="(wishes$ | async)?.length === 0" class="empty-state card">
-    <p>You have not made any wishes yet. Start by adding one above!</p>
-  </div>
+        <div *ngIf="(wishes$ | async)?.length === 0" class="empty-state card">
+          <p>You have not made any wishes yet. Start by adding one above!</p>
+        </div>
 
-  <div class="wish-card card" *ngFor="let wish of wishes$ | async" [class.granted]="wish.isGranted">
-    <div class="wish-header">
-      <span class="category-badge" [attr.data-category]="wish.category">
-        {{ getCategoryLabel(wish.category) }}
-      </span>
-      <span class="wish-date">{{ wish.createdAt | date : 'mediumDate' }}</span>
-    </div>
-    <h3 class="wish-title" [class.completed]="wish.isGranted">{{ wish.title }}</h3>
-    <p class="wish-description" *ngIf="wish.description">{{ wish.description }}</p>
-    <div class="wish-actions">
-      <button
-        class="btn"
-        [class.btn-success]="!wish.isGranted"
-        [class.btn-primary]="wish.isGranted"
-        (click)="toggleGranted(wish.id)"
-      >
-        {{ wish.isGranted ? 'Unmark' : 'Grant Wish' }}
-      </button>
-      <button class="btn btn-danger" (click)="deleteWish(wish.id)">Delete</button>
-    </div>
-  </div>
-</div>
+        <div class="wish-card card" *ngFor="let wish of wishes$ | async" [class.granted]="wish.isGranted">
+          <div class="wish-header">
+            <span class="category-badge" [attr.data-category]="wish.category">
+              {{ getCategoryLabel(wish.category) }}
+            </span>
+            <span class="wish-date">{{ wish.createdAt | date : 'mediumDate' }}</span>
+          </div>
+          <h3 class="wish-title" [class.completed]="wish.isGranted">{{ wish.title }}</h3>
+          <p class="wish-description" *ngIf="wish.description">{{ wish.description }}</p>
+          <div class="wish-actions">
+            <button
+              class="btn"
+              [class.btn-success]="!wish.isGranted"
+              [class.btn-primary]="wish.isGranted"
+              (click)="toggleGranted(wish.id)"
+            >
+              {{ wish.isGranted ? 'Unmark' : 'Grant Wish' }}
+            </button>
+            <button class="btn btn-danger" (click)="deleteWish(wish.id)">Delete</button>
+          </div>
+        </div>
+      </div>
