@@ -1,5 +1,6 @@
+
 <div class="wish-form card">
-  <h2>Add a New Wish</h2>
+  <h2>My Wish List</h2>
   <form (ngSubmit)="addWish()">
     <input
       type="text"
@@ -26,7 +27,7 @@
 </div>
 
 <div class="wishes-container">
-  <h2 class="section-title">Your Wishes</h2>
+  <h2 class="section-title">My Wishes</h2>
 
   <div *ngIf="(wishes$ | async)?.length === 0" class="empty-state card">
     <p>You have not made any wishes yet. Start by adding one above!</p>
