@@ -1,3 +1,5 @@
+import { WishCategory } from './wish-category.enum';
+
 export interface Wish {
   id: string;
   title: string;
@@ -7,7 +9,7 @@ export interface Wish {
   isGranted: boolean;
 }
 
-export type WishCategory = 'personal' | 'career' | 'travel' | 'health' | 'other';
+export type WishCategory = 'personal' | 'career' | 'travel' | 'health' | 'other' | 'professional';
 
 export const WISH_CATEGORIES: { value: WishCategory; label: string }[] = [
   { value: 'personal', label: 'Personal' },
@@ -15,4 +17,5 @@ export const WISH_CATEGORIES: { value: WishCategory; label: string }[] = [
   { value: 'travel', label: 'Travel' },
   { value: 'health', label: 'Health' },
   { value: 'other', label: 'Other' },
+  { value: 'professional', label: 'Professional' },
 ];
