@@ -13,8 +13,13 @@ import { Observable } from 'rxjs';
   styleUrls: ['./wish-list.component.css'],
 })
 export class WishListComponent implements OnInit {
-  wishes$: Observable<Wish[]>;
-  categories = WISH_CATEGORIES;
+    wishes$: Observable<Wish[]>;
+  categories = [
+    ...WISH_CATEGORIES,
+    { value: 'travel' as WishCategory, label: 'Travel' },
+    { value: 'health' as WishCategory, label: 'Health' },
+    { value: 'other' as WishCategory, label: 'Other' },
+  ];
 
   newWishTitle = '';
   newWishDescription = '';
