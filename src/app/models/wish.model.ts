@@ -5,9 +5,11 @@ export interface Wish {
   category: WishCategory;
   createdAt: Date;
   isGranted: boolean;
+  priority?: WishPriority;
 }
 
 export type WishCategory = 'personal' | 'career' | 'travel' | 'health' | 'other';
+export type WishPriority = 'low' | 'medium' | 'high';
 
 export const WISH_CATEGORIES: { value: WishCategory; label: string }[] = [
   { value: 'personal', label: 'Personal' },
