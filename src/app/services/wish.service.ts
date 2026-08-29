@@ -30,7 +30,7 @@ export class WishService {
     this.wishesSubject.next(wishes);
   }
 
-  addWish(title: string, description: string, category: WishCategory): Wish {
+  addWish(title: string, description: string, category: WishCategory, price?: number): Wish {
     const newWish: Wish = {
       id: this.generateId(),
       title,

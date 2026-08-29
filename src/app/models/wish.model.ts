@@ -5,6 +5,7 @@ export interface Wish {
   category: WishCategory;
   createdAt: Date;
   isGranted: boolean;
+  price?: number;
 }
 
 export type WishCategory = 'personal' | 'career' | 'travel' | 'health' | 'other';
