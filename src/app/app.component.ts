@@ -8,7 +8,7 @@ import { RouterOutlet } from '@angular/router';
   template: `
     <div class="container">
       <header class="app-header">
-        <h1>Make a Wish</h1>
+                <h1>My Genie List!</h1>
         <p>Write down your wishes and make them come true!</p>
       </header>
       <router-outlet></router-outlet>
